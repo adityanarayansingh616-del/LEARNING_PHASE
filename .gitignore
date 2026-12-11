@@ -18,3 +18,4 @@ query.sql
 *.bin
 *.csv
 read_data.py
+!Insights.txt
