@@ -1,17 +1,19 @@
 #STUDENT MANAGEMENT SYSTEM--Covering all topics from Class 11 and 12 CBSE Computational Thinking and Programming!
 import pickle as pk,csv
 from statistics import median,mode
-with open("filebinary1.bin","rb") as fob:
-    try:
+#Load system memory state!(Can also be done if this same logic is written as block inside a function load_system_state() and call it just after program starts to run.)
+try:
+    with open("filebinary1.bin","rb") as fob:
         students=pk.load(fob)
-    except EOFError:
-        students=dict()
-with open("extra.txt","r") as file:
-    data=file.read()
-    if data=="":
-        stack=[]
-    else:
-        stack=eval(data)
+    with open("extra.txt","r") as file:
+        data=file.read()
+        if data=="":
+            stack=[]
+        else:
+            stack=eval(data)
+except (EOFError,FileNotFoundError):
+    students=dict()
+    stack=[]
 def add_modify(roll,name,marks):
     values=list(students.values())
     value={"name":name,"marks":marks}
@@ -270,7 +272,7 @@ try:
         print("\n10.Copy selected records to another text file\n11.Parse data to binary file\n12.Display binary file data\n",end="")
         print("13.Search binary file\n14.Update Binary file\n15.Add records to binary file\n16.Parse data to CSV file\n",end="")
         print("17.Add records to CSV file\n18.Display all records from CSV file\n19.Search CSV file\n20.Push roll to stack\n",end="")
-        print("21.Pop top roll from stack\n22.Peek top roll from stack\n23.Display whole stack\n24.Exit")
+        print("21.Pop top roll from stack\n22.Peek top roll from stack\n23.Display whole stack\n24.Extra functions\n25.Exit")
         ch=int(input("Enter your choice:"))
         if ch==1:
             marks=[]
@@ -324,6 +326,11 @@ try:
         elif ch==23:
             display_stack()
         elif ch==24:
+            print("Text file words and text analysis!")
+            print(display_word())
+            print(count())
+        elif ch==25:
+            #Update system memory state!(Can also be done inside a function save_system_state() and call it at right place before program ends.)
             with open("filebinary1.bin","wb") as f:
                 pk.dump(students,f)
             with open("extra.txt",mode="w") as fob:
