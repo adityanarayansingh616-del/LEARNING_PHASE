@@ -4,6 +4,7 @@
 #Python Virtual Environments & Caches
 .venv/
 venv/
+.env
 __pycache__/
 *.pyc
 #Extras
