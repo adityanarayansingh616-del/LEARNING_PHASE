@@ -1,6 +1,7 @@
 #Local Editor Settings
 .vscode/
 .idea/
+.github/
 #Python Virtual Environments & Caches
 .venv/
 venv/
